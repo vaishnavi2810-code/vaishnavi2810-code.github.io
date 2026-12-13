@@ -3,1898 +3,783 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaishnavi Jariwala | Software Engineer & ML Enthusiast</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #2E9EF7;
-            --dark: #1a1a2e;
-            --light: #f8f9fa;
-            --accent: #FF6B6B;
-            --text: #333;
-            --card-bg: #ffffff;
-            --section-bg: #ffffff;
-            --section-alt-bg: #f8f9fa;
-        }
-
-        body.dark-theme {
-            --light: #0d1117;
-            --text: #c9d1d9;
-            --card-bg: #161b22;
-            --section-bg: #0d1117;
-            --section-alt-bg: #161b22;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background: var(--light);
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(26, 26, 46, 0.95) !important;
-            backdrop-filter: blur(10px);
-            padding: 1rem 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        nav ul {
-            display: flex;
-            justify-content: center;
-            list-style: none;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        nav a {
-            color: white !important;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--primary) !important;
-        }
-
-        .theme-toggle {
-            position: absolute;
-            right: 2rem;
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--primary);
-            border: none;
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            transition: all 0.3s;
-        }
-
-        .theme-toggle:hover {
-            background: #1e88e5;
-            transform: translateY(-50%) scale(1.1);
-        }
-
-        .project-highlight-inline {
-            margin-top: 0.6rem;
-            padding: 0.5rem 0.7rem;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #f7971e, #ffd200);
-            color: #1a1a1a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.2rem;
-            font-size: 0.9rem;
-            font-weight: 700;
-            line-height: 1;
-            text-align: center;
-            flex-wrap: wrap;
-        }
-
-        .project-highlight-inline i {
-            font-size: 0.85rem;
-        }
-
-        .project-highlight-inline small {
-            font-weight: 600;
-            opacity: 0.85;
-            width: 100%;
-            text-align: center;
-            margin-top: 2px;
-        }
-
-
-        /* Hero Background - CHOOSE ONE */
-
-        /* CURRENT: Matrix Rain */
-        #hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #0a0a0a !important;
-            color: white !important;
-            text-align: center;
-            padding: 0 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /*#matrixCanvas {*/
-        /*    position: absolute;*/
-        /*    top: 0;*/
-        /*    left: 0;*/
-        /*    width: 100%;*/
-        /*    height: 100%;*/
-        /*    opacity: 0.25;*/
-        /*}*/
-
-        /*#networkCanvas {*/
-        /*    display: none !important;*/
-        /*}*/
-
-        /* ALTERNATIVE: Network Connections
-           To use this:
-           1. Change #matrixCanvas display to: display: none !important;
-           2. Change #networkCanvas display to: display: block !important; opacity: 1;
-        */
-        #matrixCanvas {
-            display: none !important;
-        }
-
-        #networkCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 1;
-            display: block !important;
-        }
-
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 0.8s ease;
-            color: white !important;
-            text-shadow: 0 0 20px rgba(46, 158, 247, 0.5);
-        }
-
-        .hero-content h1 span {
-            background: linear-gradient(45deg, #00ff88, #2E9EF7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-content h2 {
-            font-size: 2rem;
-            font-weight: bolder;
-            margin-bottom: 1rem;
-            color: whitesmoke !important;
-        }
-
-        .typing-text {
-            font-size: 1.7rem;
-            color: white !important;
-            min-height: 40px;
-            font-family: 'Courier New', monospace;
-            font-weight: bold;
-        }
-
-        .social-links {
-            margin-top: 2rem;
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-        }
-
-        .social-links a {
-            color: white !important;
-            font-size: 1.8rem;
-            transition: all 0.3s;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 50%;
-        }
-
-        .social-links a:hover {
-            color: #00ff88 !important;
-            border-color: #00ff88;
-            transform: translateY(-5px) rotate(360deg);
-            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Sections */
-        section {
-            padding: 5rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            text-align: center;
-            color: var(--text);
-            position: relative;
-        }
-
-        section h2::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background: var(--primary);
-            margin: 1rem auto 0;
-        }
-
-        #about, #skills, #education {
-            background: var(--section-bg);
-        }
-
-        #experience, #projects, #publications {
-            background: var(--section-alt-bg);
-        }
-
-        /* About Section */
-        .about-content {
-            display: flex;
-            gap: 3rem;
-            align-items: flex-start;
-        }
-
-        .about-text {
-            flex: 1;
-        }
-
-        .about-text p {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            line-height: 1.8;
-        }
-
-        /* Timeline */
-        .timeline {
-            position: relative;
-            padding-left: 3rem;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: var(--primary);
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 3rem;
-            padding: 1.5rem;
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-        }
-
-        .timeline-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 8px 15px rgba(46, 158, 247, 0.2);
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -3.5rem;
-            top: 1.5rem;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: var(--primary);
-            border: 3px solid white;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-image {
-            text-align: center;
-        }
-
-        .about-image img {
-            width: 300px;
-            height: 450px;
-            object-fit: cover;
-            border: 5px solid var(--primary);
-            box-shadow: 0 10px 30px rgba(46, 158, 247, 0.3);
-            transition: transform 0.3s;
-        }
-
-        .about-image img:hover {
-            transform: scale(1.05);
-        }
-        .timeline-item h3 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-item .date {
-            color: var(--text);
-            opacity: 0.7;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        /* 3D Flip Project Cards */
-        /* 3D Flip Project Cards */
-        .projects-container {
-            position: relative;
-            max-width: 1200px;
-            margin: 0 auto;
-            overflow: hidden;
-        }
-
-        .projects-grid {
-            display: flex;
-            gap: 2rem;
-            transition: transform 0.5s ease;
-            padding: 0 1rem;
-        }
-
-        .carousel-controls {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-            align-items: center;
-        }
-
-        .carousel-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .carousel-btn:hover {
-            background: #1e88e5;
-            transform: scale(1.1);
-        }
-
-        .carousel-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-            opacity: 0.5;
-        }
-
-        .carousel-indicators {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .indicator {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #ddd;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .indicator.active {
-            background: var(--primary);
-            transform: scale(1.3);
-        }
-
-        .flip-hint {
-            text-align: center;
-            color: var(--primary);
-            font-size: 0.95rem;
-            margin-bottom: 2rem;
-            font-weight: 500;
-            font-style: italic;
-        }
-
-        .project-card-container {
-            perspective: 1000px;
-            height: 450px;
-            min-width: 350px;
-            flex-shrink: 0;
-        }
-
-        .project-card {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.8s;
-            transform-style: preserve-3d;
-        }
-
-        .project-card.flipped {
-            transform: rotateY(180deg);
-        }
-
-        .card-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        .card-front {
-            background: var(--card-bg);
-        }
-
-        .card-back {
-            background: linear-gradient(135deg, #667eea 0%, var(--primary) 100%);
-            transform: rotateY(180deg);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 2rem;
-            color: white;
-        }
-
-        .project-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, var(--primary) 0%, #667eea 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-content h3 {
-            color: var(--text);
-            margin-bottom: 0.5rem;
-        }
-
-        .project-content p {
-            color: var(--text);
-            opacity: 0.8;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .tag {
-            background: linear-gradient(45deg, #e3f2fd, #bbdefb);
-            color: var(--primary);
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .project-links a {
-            text-decoration: none;
-            color: var(--primary);
-            font-weight: 500;
-        }
-
-        .card-back h3 {
-            color: white;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .card-back p {
-            color: white;
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-
-        .card-back .metrics {
-            background: rgba(255,255,255,0.15);
-            padding: 1rem;
-            border-radius: 10px;
-            margin-bottom: 1.5rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .card-back .metrics p {
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-
-        .back-link {
-            display: inline-block;
-            background: white;
-            color: var(--primary);
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .back-link:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
-        }
-
-        /* Skills */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 25px rgba(46, 158, 247, 0.2);
-        }
-
-        .skill-category h3 {
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-        }
-
-        .skill-badge {
-            background: var(--light);
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            border: 2px solid #e0e0e0;
-            transition: all 0.3s;
-        }
-
-        .skill-badge:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            transform: scale(1.1);
-        }
-
-        /* Publications */
-        .publications-list {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .publication-card {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border-left: 5px solid var(--primary);
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .publication-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(46, 158, 247, 0.1), transparent);
-            transition: left 0.6s;
-        }
-
-        .publication-card:hover::before {
-            left: 100%;
-        }
-
-        .publication-card:hover {
-            transform: translateX(15px) scale(1.02);
-            box-shadow: 0 12px 30px rgba(46, 158, 247, 0.3);
-            border-left-width: 8px;
-        }
-
-        .publication-card h3 {
-            color: var(--text);
-            margin-bottom: 0.5rem;
-        }
-
-        .publication-card .venue {
-            color: var(--primary);
-            font-weight: 500;
-            margin-bottom: 1rem;
-        }
-
-        .publication-card p {
-            color: var(--text);
-            opacity: 0.8;
-            margin-bottom: 1rem;
-        }
-
-        .publication-card a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        /* Education */
-        .education-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .education-card {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            text-align: center;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-            border: 2px solid transparent;
-        }
-
-        .education-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                    45deg,
-                    transparent,
-                    rgba(46, 158, 247, 0.1),
-                    transparent
-            );
-            transform: rotate(45deg);
-            transition: all 0.6s;
-        }
-
-        .education-card:hover::before {
-            left: 100%;
-            top: 100%;
-        }
-
-        .education-card:hover {
-            transform: translateY(-15px) scale(1.03);
-            box-shadow: 0 15px 35px rgba(46, 158, 247, 0.3);
-            border-color: var(--primary);
-        }
-
-        .education-card h3 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            transition: all 0.3s;
-        }
-
-        .education-card:hover h3 {
-            transform: scale(1.05);
-        }
-
-        .education-card .degree {
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--text);
-        }
-
-        .education-card .gpa {
-            color: var(--accent);
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s;
-        }
-
-        .education-card:hover .gpa {
-            transform: scale(1.15);
-            text-shadow: 0 2px 10px rgba(255, 107, 107, 0.3);
-        }
-
-        /* Contact */
-        #contact {
-            background: #1a1a2e !important;
-            color: white !important;
-            text-align: center;
-        }
-
-        #contact h2 {
-            color: white !important;
-        }
-
-        #contact h2::after {
-            background: white;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1rem 2rem;
-            background: var(--primary);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .contact-btn:hover {
-            background: #1e88e5;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(46, 158, 247, 0.4);
-        }
-
-        /* Initial state for fade-in animation */
-        .timeline-item,
-        .project-card-container,
-        .skill-category,
-        .publication-card,
-        .education-card {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
-        }
-
-        .timeline-item.visible,
-        .project-card-container.visible,
-        .skill-category.visible,
-        .publication-card.visible,
-        .education-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .hamburger {
-            display: none;
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 1001;
-        }
-
-        /* Responsive */
-        /* Mobile & Tablet */
-        /* Responsive */
-        @media (max-width: 1000px) {
-            /* Hero */
-
-            .hamburger {
-                display: block;
-            }
-
-            nav > div {
-                display: none;
-            }
-
-            nav ul {
-                position: fixed;
-                top: 0;
-                left: -100%;
-                width: 70%;
-                height: 100vh;
-                background: rgba(26, 26, 46, 0.98);
-                flex-direction: row;
-                padding: 5rem 2rem 2rem 2rem;
-                transition: left 0.3s ease;
-                gap: 1.5rem;
-            }
-
-            nav ul.open {
-                left: 0;
-            }
-
-            nav ul li {
-                width: 100%;
-            }
-
-            nav a {
-                display: block;
-                padding: 0.5rem 0;
-                font-size: 1.1rem;
-            }
-
-            nav {
-                padding: 1.5rem 0;
-            }
-
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-
-            .hero-content h2 {
-                font-size: 1.1rem;
-            }
-
-            .typing-text {
-                font-size: 1rem;
-            }
-
-            .social-links a {
-                font-size: 1.5rem;
-                width: 45px;
-                height: 45px;
-            }
-
-            /* Navigation */
-            nav ul {
-                flex-direction: column;
-                gap: 0.5rem;
-                padding: 1rem;
-            }
-
-            nav a {
-                font-size: 0.9rem;
-            }
-
-            .theme-toggle {
-                right: 1rem;
-                width: 35px;
-                height: 35px;
-                font-size: 1rem;
-            }
-
-            /* Add name on left for mobile */
-            nav > div {
-                display: none;
-            }
-
-            /* Sections */
-            section {
-                padding: 3rem 1rem;
-            }
-
-            section h2 {
-                font-size: 2rem;
-            }
-
-            /* About */
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                text-align: center;
-            }
-
-            .about-image img {
-                width: 200px;
-                height: 200px;
-                object-fit: contain;
-                background: white;
-            }
-
-            .about-text p {
-                font-size: 1rem;
-            }
-
-            /* Timeline */
-            .timeline {
-                padding-left: 2rem;
-            }
-
-            .timeline-item {
-                padding: 1rem;
-                font-size: 0.95rem;
-            }
-
-            .timeline-item::before {
-                left: -2.4rem;
-            }
-
-            /* Projects */
-            .projects-container {
-                overflow: visible;
-            }
-
-            .projects-grid {
-                flex-direction: column;
-                align-items: center;
-                transform: none !important;
-            }
-
-            .project-card-container {
-                width: 100%;
-                min-width: unset;
-                height: auto;
-                perspective: none;
-            }
-
-            .project-card {
-                height: auto;
-                transform-style: flat;
-            }
-
-            .card-front {
-                position: relative;
-                height: auto;
-            }
-
-            .card-back {
-                display: none;
-            }
-
-            .project-card.flipped {
-                transform: none;
-            }
-
-            .card-face {
-                height: 100%;
-            }
-
-            .carousel-controls {
-                display: none;
-            }
-
-            .project-content {
-                padding: 1rem;
-            }
-
-            .project-content h3 {
-                font-size: 1.2rem;
-            }
-
-            .card-back {
-                padding: 1.5rem;
-            }
-
-            .card-back h3 {
-                font-size: 1.3rem;
-            }
-
-            .project-card {
-                height: 100%;
-            }
-
-            .card-face {
-                height: 100%;
-            }
-
-            /* Skills */
-            .skills-container {
-                grid-template-columns: 1fr;
-            }
-
-            .skill-category {
-                padding: 1.5rem;
-            }
-
-            /* Publications */
-            .publication-card {
-                padding: 1.5rem;
-            }
-
-            .publication-card h3 {
-                font-size: 1.1rem;
-            }
-
-            /* Education */
-            .education-grid {
-                grid-template-columns: 1fr;
-            }
-
-            /* Contact */
-            .contact-links {
-                flex-direction: column;
-                gap: 1rem;
-                align-items: center;
-            }
-
-            .contact-btn {
-                width: 80%;
-                justify-content: center;
-            }
-        }
-    </style>
+    <title>Vaishnavi Jariwala — Software Engineer</title>
+    <meta name="description" content="Vaishnavi Jariwala: software engineer making production systems cheaper, faster and harder to break. MS CS at Northeastern, previously WHOOP and ZS Associates.">
+    <meta property="og:title" content="Vaishnavi Jariwala — Software Engineer">
+    <meta property="og:description" content="Order platforms at WHOOP, 300+ GB/day pipelines at ZS, and AI agent infrastructure.">
+    <meta property="og:image" content="assets/portrait.jpg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%234f46e5'/><stop offset='1' stop-color='%230ea5e9'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='26' fill='white'>VJ</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Apply saved theme before paint to avoid a flash -->
+    <script>
+        try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
 </head>
 <body>
-<nav>
-    <button class="hamburger" id="hamburger">
-        <i class="fas fa-bars"></i>
-    </button>
-    <div style="position: absolute; left: 2rem; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: 1.1rem; color: white;">
-        <a href="#hero" style="color: white !important; text-decoration: none;">
-            <span style="color: var(--primary);">V</span>aishnaviJariwala
-        </a>
+
+<div class="progress" id="progress"></div>
+
+<!-- ============ Header ============ -->
+<header class="header" id="header">
+    <div class="container">
+        <a href="#top" class="logo"><span class="logo-mark">VJ</span>Vaishnavi Jariwala</a>
+
+        <nav class="nav" aria-label="Sections">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#background">Background</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode"><i class="fas fa-circle-half-stroke"></i></button>
+            <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+            <a class="btn btn-primary btn-sm" href="#contact">Get in touch</a>
+        </div>
     </div>
-    <ul id="navMenu">
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle">
-        <i class="fas fa-moon"></i>
-    </button>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Sections">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
 </nav>
 
-<!-- Hero with Animated Background -->
-<section id="hero">
-    <canvas id="matrixCanvas"></canvas>
-    <canvas id="networkCanvas" style="display:none;"></canvas>
-    <div class="hero-content">
-        <h1>Hi 👋, I'm <span>Vaishnavi Jariwala</span></h1>
-        <h2>MS Computer Science @ Northeastern University</h2>
-        <p class="typing-text" id="typing"></p>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/vaishnavijariwala/" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/vaishnavi2810-code" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="mailto:jariwala.vai@northeastern.edu"><i class="fas fa-envelope"></i></a>
-        </div>
-    </div>
-</section>
+<main id="top">
 
-<!-- About -->
-<section id="about">
-    <h2>About Me</h2>
-    <div class="about-content">
-        <div class="about-image">
-            <img src="assets/Me.jpg" alt="Vaishnavi Jariwala">
-        </div>
-        <div class="about-text">
-            <p>I'm a <strong>Software Engineer</strong> and graduate student at Northeastern University pursuing my MS in Computer Science (4.0 GPA). With 2 years of production experience at ZS Associates, I specialize in building scalable backend systems, data pipelines, and full-stack applications.</p>
-
-            <p>At ZS, I engineered <strong>5 production ETL pipelines</strong> processing 300+ GB of daily pharmaceutical data using Apache Airflow, Python, and AWS. I took full ownership of workflow design, maintained 95%+ reliability through automated monitoring, and built validation frameworks that reduced manual intervention by 25%.</p>
-
-            <p>My technical expertise spans <strong>backend development, cloud infrastructure, and machine learning</strong>. I've architected RESTful APIs with role-based access control, developed full-stack web applications serving 200+ users, and built NLP systems achieving 91% improvement over baselines. As a published researcher with 2 peer-reviewed papers in Deep Learning, I combine production engineering skills with research-driven problem-solving.</p>
-        </div>
-    </div>
-</section>
-
-<!-- Experience -->
-<section id="experience">
-    <h2>Experience</h2>
-<div class="timeline">
-<div class="timeline-item">
-<h3>Software Engineer Co-op</h3>
-<div class="date">WHOOP | Boston, MA | Jul 2026 - Dec 2026</div>
-<ul>
-<li>Develop and maintain the <strong>Order Service</strong>, a <strong>Java backend</strong> managing customer orders, building new features and endpoints in an <strong>Agile</strong> sprint environment</li>
-<li>Resolved an unhandled <strong>NetSuite</strong> exception in the invoice service by adding automatic job retry logic, replacing immediate failures with a self-recovering rerun that clears transient errors without manual intervention</li>
-</ul>
-</div>
-<div class="timeline-item">
-<h3>Software Engineer</h3>
-<div class="date">ZS Associates | Pune, India | Aug 2023 - Jul 2025</div>
-<ul>
-<li>Engineered <strong>5 production ETL pipelines</strong> using Apache Airflow, Python, AWS, processing <strong>300+ GB daily</strong>, with <strong>CI/CD pipelines</strong> enabling automated testing and deployments</li>
-<li>Maintained <strong>95%+ pipeline reliability</strong> through automated monitoring</li>
-<li>Built data validation framework reducing errors by <strong>25%</strong></li>
-<li>Awarded <strong>"Deep Diver"</strong> recognition for technical excellence</li>
-</ul>
-</div>
-<div class="timeline-item">
-<h3>Software Engineer Intern</h3>
-<div class="date">DRDO | Delhi, India | May 2022 - Jul 2022</div>
-<ul>
-<li>Built full-stack system serving <strong>200+ users</strong> with React, Node.js, MySQL</li>
-<li>Architected RESTful API with role-based access control</li>
-<li>Developed admin dashboard with automated reporting</li>
-</ul>
-</div>
-</div>
-</section>
-
-<!-- Projects with Flip Cards -->
-<!-- Projects with Flip Cards & Carousel -->
-<section id="projects">
-    <h2>Featured Projects</h2>
-    <p class="flip-hint"></p>
-    <div class="projects-container">
-        <div class="projects-grid" id="projectsGrid">
-
-            <div class="project-card-container">
-                <div class="project-card">
-                    <div class="card-face card-front">
-                        <div class="project-image"><i class="fas fa-shield-alt"></i></div>
-                        <div class="project-content">
-                            <h3>Secured & Governed MCP</h3>
-                            <p>Policy enforcement layer that governs how AI agents interact with MCP servers</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">MCP</span>
-                                <span class="tag">LangGraph</span>
-                                <span class="tag">React</span>
-                            </div>
-                            <div class="project-highlight-inline">
-                                <i class="fas fa-trophy"></i>
-                                <span>Hackathon Winner - Open Accelerator</span>
-                                <small>Red Hat × IBM</small>
-                            </div>
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <span class="chip"><span class="dot"></span>Software Engineer · Open to full-time roles from May 2027</span>
+                    <h1>I make production systems<br><span class="rotator" id="rotator"><span class="grad">cheaper to run.</span></span></h1>
+                    <p class="lede">Software engineer and MS CS student at Northeastern (4.0 GPA). Some of what I’ve done:</p>
+                    <ul class="proof">
+                        <li><i class="fas fa-bolt"></i><span>At <strong>WHOOP</strong>, cut ERP calls per order by up to <strong>67%</strong> and replaced silent price-sync failures with alerts the whole team can act on.</span></li>
+                        <li><i class="fas fa-database"></i><span>At <strong>ZS Associates</strong>, kept <strong>300+ GB/day</strong> of production pipelines running above <strong>95%</strong> reliability.</span></li>
+                        <li><i class="fas fa-trophy"></i><span><strong>Won</strong> the Red Hat × IBM Open Accelerator hackathon with a security layer for AI agents.</span></li>
+                    </ul>
+                    <div class="hero-cta">
+                        <a class="btn btn-primary" href="#projects">See my work <i class="fas fa-arrow-right"></i></a>
+                        <a class="btn" href="#contact">Contact me</a>
+                        <div class="hero-socials">
+                            <a class="icon-btn" href="https://github.com/vaishnavi2810-code" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a class="icon-btn" href="https://www.linkedin.com/in/vaishnavijariwala/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                         </div>
                     </div>
-                    <div class="card-face card-back">
-                        <h3>Secured MCP</h3>
-                        <p>An AI agent that applies runtime access controls before tool execution</p>
-                        <div class="metrics">
-                            <p><strong>Policy-driven</strong> access control</p>
-                            <p><strong>MVC-based</strong> Python service</p>
-                            <p><strong>Enterprise-ready</strong> architecture</p>
-                            <p><strong>LangGraph agents</strong> with runtime policy checks</p>
-                            <p><strong>React</strong> dashboard</p>
-                        </div>
+                </div>
+
+                <div class="portrait" id="portrait">
+                    <div class="portrait-inner">
+                        <img src="assets/portrait.jpg" alt="Portrait of Vaishnavi Jariwala">
                     </div>
                 </div>
             </div>
 
-            <!-- Polyglot Mirror -->
-            <div class="project-card-container">
-                <div class="project-card">
-                    <div class="card-face card-front">
-                        <div class="project-image"><i class="fas fa-language"></i></div>
-                        <div class="project-content">
-                            <h3>Polyglot Mirror</h3>
-                            <p>Real-time multilingual video translation with face-tracking</p>
-                            <div class="project-tags">
-                                <span class="tag">React</span>
-                                <span class="tag">Next.js</span>
-                                <span class="tag">Three.js</span>
-                                <span class="tag">MediaPipe</span>
-                                <span class="tag">Google Cloud</span>
+            <div class="stats reveal">
+                <div class="stat"><b class="grad" data-count="67" data-suffix="%">67%</b><span>fewer ERP calls per order at WHOOP</span></div>
+                <div class="stat"><b class="grad" data-count="300" data-suffix="+ GB">300+ GB</b><span>processed every day at ZS Associates</span></div>
+                <div class="stat"><b class="grad" data-count="7.5" data-decimals="1" data-suffix="×">7.5×</b><span>cheaper moderation with Distillate</span></div>
+                <div class="stat"><b class="grad" data-count="81" data-suffix="%">81%</b><span>of at-risk patients never told: the gap Bloodwork → Action targets</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Experience ============ -->
+    <section class="block" id="experience">
+        <div class="container">
+            <span class="eyebrow">Experience</span>
+            <h2>Where I’ve worked</h2>
+            <p class="intro">Order platforms, data pipelines and the reliability work that keeps them running.</p>
+
+            <div class="timeline" id="timeline">
+                <div class="timeline-fill" id="timelineFill"></div>
+
+                <article class="t-item reveal">
+                    <div class="card">
+                        <div class="t-head">
+                            <div class="t-co">
+                                <div class="co-logo">W</div>
+                                <div>
+                                    <h3>Software Engineer Co-op · WHOOP</h3>
+                                    <p>Order Service team · Boston, MA</p>
+                                </div>
                             </div>
-                            <div class="project-links">
-                                <a href="https://github.com/vaishnavi2810-code/polyglot-mirror" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                                <a href="https://polyglot-mirror.vercel.app/" target="_blank"><i class="fas fa-rocket"></i> Live app</a>
+                            <span class="date">Jul 2026 – Dec 2026</span>
+                        </div>
+                        <ul class="bullets">
+                            <li>Redesigned sticker rules as a data-driven <strong>resolve-then-apply</strong> flow, merging conflicting per-rule NetSuite calls into <strong>one batched call per order</strong>. New rules are now config-only changes.</li>
+                            <li>Built a cached lookup and validation layer on a <strong>Guava LoadingCache</strong> (10-min TTL, failures never cached) to cut repeated DB/API hits. It also dedupes labels with ordered sets and enforces each country’s mandatory-sticker policy.</li>
+                            <li>Led <strong>Cyber Week load testing</strong> end to end. I built a bulk order-generation job that pushed orders from ERP creation through fulfillment, tracked p50/p95 latency, and reproduced last year’s timeouts, which guided the vendor’s fixes.</li>
+                            <li>Led the move of price sync <strong>off Boomi onto an SQS pipeline</strong> in the Java Order Service. Three Datadog alerts replaced silent failures, so all 10 engineers can now support it instead of one specialist.</li>
+                            <li>Found the cause of rejected orders while shadowing on-call as a volunteer: stacking a 100%-off discount produced <strong>negative totals</strong>. I drove the cross-team patch that unblocked the affected shipments.</li>
+                        </ul>
+                        <div class="metrics">
+                            <span class="metric"><b>up to 67%</b> fewer ERP calls</span>
+                            <span class="metric"><b>3</b> new Datadog alerts</span>
+                            <span class="metric"><b>10</b> engineers can support price sync</span>
+                        </div>
+                        <div class="chips"><span>Java</span><span>Dropwizard</span><span>JDBI</span><span>AWS SQS</span><span>Guava</span><span>NetSuite</span><span>Datadog</span></div>
+                    </div>
+                </article>
+
+                <article class="t-item reveal">
+                    <div class="card">
+                        <div class="t-head">
+                            <div class="t-co">
+                                <div class="co-logo">ZS</div>
+                                <div>
+                                    <h3>Software Engineer · ZS Associates</h3>
+                                    <p>Data engineering · Pune, India</p>
+                                </div>
                             </div>
+                            <span class="date">Aug 2023 – Jul 2025</span>
+                        </div>
+                        <ul class="bullets">
+                            <li>Ran <strong>5 production data pipelines</strong> on Apache Airflow, Python and AWS S3/EC2. They processed <strong>300+ GB a day</strong>, refreshed a customer-facing app, and fed delta outputs to 30+ downstream vendor systems.</li>
+                            <li>Owned monitoring, debugging and failure analysis, keeping workflow reliability at <strong>95%+</strong> against client SLA targets.</li>
+                            <li>Found a SQL procedure that was missing business logic and rewrote it with the infrastructure and client teams once the requirements were confirmed. That removed hand-applied fixes and <strong>cut processing effort by 25%</strong>.</li>
+                            <li>Built a daily export job (SQL stored procedures, Python, Airflow) from specs agreed in weekly stakeholder calls, replacing a manual pull process.</li>
+                            <li>Received ZS’s <strong>“Deep Diver”</strong> award for technical excellence.</li>
+                        </ul>
+                        <div class="metrics">
+                            <span class="metric"><b>300+ GB</b> per day</span>
+                            <span class="metric"><b>95%+</b> reliability</span>
+                            <span class="metric"><b>−25%</b> processing effort</span>
+                        </div>
+                        <div class="chips"><span>Python</span><span>Apache Airflow</span><span>SQL</span><span>AWS S3</span><span>AWS EC2</span><span>CI/CD</span></div>
+                    </div>
+                </article>
+
+                <article class="t-item reveal">
+                    <div class="card">
+                        <div class="t-head">
+                            <div class="t-co">
+                                <div class="co-logo">D</div>
+                                <div>
+                                    <h3>Software Engineer Intern · DRDO</h3>
+                                    <p>Solid State Physics Laboratory · Delhi, India</p>
+                                </div>
+                            </div>
+                            <span class="date">May 2022 – Jul 2022</span>
+                        </div>
+                        <ul class="bullets">
+                            <li>Built a <strong>meeting-room booking platform</strong> used by <strong>200+ staff</strong> across the lab, so teams could reserve venues for internal meetings from one web app.</li>
+                            <li>Designed a <strong>calendar-based scheduling interface</strong> in React, modeled on Google Calendar, where meetings are created and browsed as calendar events.</li>
+                            <li>Developed the backend as a <strong>REST API on Node.js and MySQL</strong> with <strong>role-based access control</strong>, so regular users and administrators each see only what they’re allowed to.</li>
+                            <li>Built an <strong>admin dashboard</strong> showing every meeting across the organization, with automated reporting for the lab’s administrators.</li>
+                        </ul>
+                        <div class="metrics">
+                            <span class="metric"><b>200+</b> users</span>
+                            <span class="metric"><b>1</b> app for all venue bookings</span>
+                        </div>
+                        <div class="chips"><span>React</span><span>Node.js</span><span>MySQL</span><span>Bootstrap</span><span>REST APIs</span></div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Projects ============ -->
+    <section class="block" id="projects">
+        <div class="container">
+            <span class="eyebrow">Projects</span>
+            <h2>Things I’ve built</h2>
+            <p class="intro">Hackathon wins, team ML systems and side projects. Click any card for the full story.</p>
+
+            <div class="filter-bar" role="group" aria-label="Filter projects">
+                <button class="filter active" data-filter="all">All</button>
+                <button class="filter" data-filter="ai">AI &amp; ML</button>
+                <button class="filter" data-filter="backend">Backend &amp; Infra</button>
+                <button class="filter" data-filter="fullstack">Full-stack</button>
+                <span class="tech-filter" id="techFilter"><span id="techLabel"></span><button type="button" id="techClear" aria-label="Clear filter"><i class="fas fa-xmark"></i></button></span>
+            </div>
+
+            <div class="bento" id="bento">
+
+                <!-- Secured MCP -->
+                <article class="card p-card wide reveal" tabindex="0" data-tags="ai backend fullstack" data-tech="python, ai agents, rest apis">
+                    <div class="p-top"><div class="p-icon"><i class="fas fa-shield-halved"></i></div></div>
+                    <span class="badge"><i class="fas fa-trophy"></i> Winner · Open Accelerator (Red Hat &amp; IBM)</span>
+                    <h3>Secured &amp; Governed MCP</h3>
+                    <p>AI agents can call any tool they can reach, with no checks on who they are, what it costs, or how often. This platform sits between agents and MCP servers and blocks unsafe calls <em>before</em> they run, with every decision recorded for compliance.</p>
+                    <div class="metrics">
+                        <span class="metric"><b>4</b> policy checks per call</span>
+                        <span class="metric"><b>Pre-execution</b> ALLOW / BLOCK</span>
+                        <span class="metric"><b>100%</b> of verdicts audit-logged</span>
+                    </div>
+                    <div class="p-foot">
+                        <div class="chips"><span>FastAPI</span><span>Pydantic</span><span>LangGraph</span><span>MCP</span><span>React</span></div>
+                        <button class="more" type="button">Details <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <template class="detail">
+                        <div class="kind">Hackathon winner · Red Hat &amp; IBM Open Accelerator</div>
+                        <h3>Secured &amp; Governed MCP</h3>
+                        <p>MCP lets AI agents call real tools: databases, APIs, payment systems. Out of the box nothing checks whether an agent should be allowed to make a call. This project adds a governance layer that evaluates every request and returns an ALLOW or BLOCK verdict before anything runs.</p>
+                        <h4>How it works</h4>
+                        <ul class="bullets">
+                            <li>Every call is checked against four policies: agent registration, trust level, spend limit and rate quota.</li>
+                            <li>A FastAPI service with Pydantic-validated models makes the decision and writes every verdict to an audit log.</li>
+                            <li>A React dashboard shows requests in real time and supports compliance review.</li>
+                            <li>LangGraph agent workflows use conditional retry logic that reasons about <em>why</em> a call was denied instead of blindly retrying.</li>
+                        </ul>
+                        <h4>Outcome</h4>
+                        <p>Won the Open Accelerator hackathon hosted by Red Hat and IBM.</p>
+                    </template>
+                </article>
+
+                <!-- Distillate -->
+                <article class="card p-card reveal" tabindex="0" data-tags="ai backend" data-tech="python, gcp, docker, github actions, llm fine-tuning, pytorch, mlflow, onnx, apache airflow, fastapi">
+                    <div class="p-top">
+                        <div class="p-icon"><i class="fas fa-flask"></i></div>
+                        <div class="p-links">
+                            <a href="https://github.com/Nishaant-Soni/Distillate" target="_blank" rel="noopener" aria-label="Distillate on GitHub"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
-                    <div class="card-face card-back">
-                        <h3>Video Translation</h3>
-                        <p>Translates live English speech into 13 languages with 3D speech bubbles aligned to facial landmarks.</p>
+                    <div class="kind">MLOps · Team of 6</div>
+                    <h3>Distillate</h3>
+                    <p>Toxic-comment moderation at close to LLM quality for a fraction of the cost. A 4B-parameter LLM teaches a small model that runs in milliseconds and retrains itself when the data drifts.</p>
+                    <div class="metrics">
+                        <span class="metric"><b>0.984</b> AUC</span>
+                        <span class="metric"><b>81 ms</b> p95</span>
+                        <span class="metric"><b>7.5×</b> cheaper</span>
+                    </div>
+                    <div class="p-foot">
+                        <div class="chips"><span>PyTorch</span><span>MLflow</span><span>Cloud Run</span></div>
+                        <button class="more" type="button">Details <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <template class="detail">
+                        <div class="kind">MLOps · Team of 6 · Northeastern University</div>
+                        <h3>Distillate: LLM-distilled comment moderation</h3>
+                        <p>Running an LLM on every comment is accurate but expensive and slow. Distillate scores comments across six toxicity types (toxicity, severe toxicity, obscene, threat, insult, identity attack) and sends flagged ones to a human moderator. It never auto-removes.</p>
+                        <h4>How it works</h4>
+                        <ul class="bullets">
+                            <li><strong>Distillation:</strong> a Qwen3-4B teacher produces soft labels, and a DistilBERT student learns from both human and teacher labels. The student is tuned with Optuna and served as int8 ONNX.</li>
+                            <li><strong>Data pipeline:</strong> Airflow cleans, dedupes, validates (TFDV) and splits about 2M comments, versioned with DVC on GCS.</li>
+                            <li><strong>Quality gate:</strong> a model is promoted through the MLflow registry only if it beats minimum scores, doesn’t regress against production, and passes an identity-group false-positive check.</li>
+                            <li><strong>Deployment:</strong> GitHub Actions trains on Vertex AI, then Cloud Run deploys a no-traffic revision, smoke-tests it and shifts traffic.</li>
+                            <li><strong>Self-healing:</strong> a drift check (PSI ≥ 0.25) triggers automatic retraining on spot GPUs, with Prometheus, Grafana and Slack alerts.</li>
+                        </ul>
+                        <h4>Results</h4>
                         <div class="metrics">
-                            <p><strong>MediaPipe Vision</strong> face detection</p>
-                            <p><strong>Web Speech API</strong> for live audio</p>
-                            <p><strong>Three.js</strong> 3D bubble rendering</p>
-                            <p>Deployed on <strong>Vercel</strong></p>
+                            <span class="metric"><b>0.984</b> mean AUC, served int8 model</span>
+                            <span class="metric"><b>81 ms</b> p95 vs 137 ms (fp32)</span>
+                            <span class="metric"><b>$4</b> vs $30 per million comments</span>
+                            <span class="metric"><b>+0.027</b> AUC from distillation</span>
                         </div>
-                        <div style="display: flex; gap: 0.8rem; justify-content: center; margin-top: 0.5rem;">
-                            <a href="https://github.com/vaishnavi2810-code/polyglot-mirror" target="_blank"
-                               style="flex: 1; max-width: 130px; display: inline-flex; align-items: center; justify-content: center;
-                          gap: 0.4rem; background: rgba(255,255,255,0.2); color: white; padding: 0.55rem 1rem;
-                          border-radius: 25px; text-decoration: none; font-size: 0.88rem; font-weight: 600;
-                          transition: all 0.3s; backdrop-filter: blur(10px);">
-                                <i class="fab fa-github"></i> Code
-                            </a>
-                            <a href="https://polyglot-mirror.vercel.app/" target="_blank"
-                               style="flex: 1; max-width: 130px; display: inline-flex; align-items: center; justify-content: center;
-                          gap: 0.4rem; background: white; color: #667eea; padding: 0.55rem 1rem;
-                          border-radius: 25px; text-decoration: none; font-size: 0.88rem; font-weight: 600;
-                          transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
-                                <i class="fas fa-rocket"></i> Live app
-                            </a>
+                        <div class="modal-links">
+                            <a class="btn btn-sm" href="https://github.com/Nishaant-Soni/Distillate" target="_blank" rel="noopener"><i class="fab fa-github"></i> Repository</a>
+                        </div>
+                    </template>
+                </article>
+
+                <!-- WhatsApp -->
+                <article class="card p-card reveal" tabindex="0" data-tags="ai fullstack" data-tech="go, python, fastapi, mcp, sqlite, docker, react, ai agents">
+                    <div class="p-top">
+                        <div class="p-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="p-links">
+                            <a href="https://daily-digest-105.lovable.app/login" target="_blank" rel="noopener" aria-label="WhatsApp Intelligence Hub prototype"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <a href="https://github.com/vaishnavi2810-code/whatsapp-dcd" target="_blank" rel="noopener" aria-label="WhatsApp Intelligence Hub on GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="kind">Prototype</div>
+                    <h3>WhatsApp Intelligence Hub</h3>
+                    <p>Never scroll 300 unread messages again. It reads busy group chats and surfaces the key takeaways and action items in one place.</p>
+                    <div class="p-foot">
+                        <div class="chips"><span>Go</span><span>MCP</span><span>Docker</span></div>
+                        <button class="more" type="button">Details <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <template class="detail">
+                        <div class="kind">Prototype</div>
+                        <h3>WhatsApp Intelligence Hub</h3>
+                        <p>High-volume group chats bury the few messages that matter. This tool summarizes them into key takeaways and action items, shown in a clean React interface.</p>
+                        <h4>How it works</h4>
+                        <ul class="bullets">
+                            <li>A Go WhatsApp bridge streams messages into a FastAPI MCP server that LLMs can query.</li>
+                            <li>Structured message history is stored in SQLite for fast retrieval.</li>
+                            <li>Every service is containerized with Docker multi-stage builds and deployed on Railway.</li>
+                        </ul>
+                        <div class="modal-links">
+                            <a class="btn btn-primary btn-sm" href="https://daily-digest-105.lovable.app/login" target="_blank" rel="noopener">Prototype <i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <a class="btn btn-sm" href="https://github.com/vaishnavi2810-code/whatsapp-dcd" target="_blank" rel="noopener"><i class="fab fa-github"></i> Repository</a>
+                        </div>
+                    </template>
+                </article>
+
+                <!-- Bloodwork -->
+                <article class="card p-card wide reveal" tabindex="0" data-tags="ai backend fullstack" data-tech="python, fastapi, typescript, react, rest apis, ai agents">
+                    <div class="p-top">
+                        <div class="p-icon"><i class="fas fa-heart-pulse"></i></div>
+                        <div class="p-links">
+                            <a href="https://github.com/ayushvarma7/SundAI-Bloodwork-Evaluation" target="_blank" rel="noopener" aria-label="Bloodwork to Action on GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="kind">Sundai × MIT Hack Day · Nov 2026</div>
+                    <h3>Bloodwork → Action</h3>
+                    <p>In U.S. national health data, <strong>81% of adults with prediabetes-range blood sugar had never been told</strong>. This tool turns a single blood panel into a ranked, dated follow-up plan, with every step grounded in clinical guidelines and published research. It also grades clinicians’ plans and flags missed follow-ups.</p>
+                    <div class="metrics">
+                        <span class="metric"><b>8,880</b> real patients analyzed</span>
+                        <span class="metric"><b>30</b> clinical guideline rules</span>
+                        <span class="metric"><b>24</b> peer-reviewed papers as evidence</span>
+                    </div>
+                    <div class="p-foot">
+                        <div class="chips"><span>FastAPI</span><span>Claude</span><span>React</span><span>TypeScript</span></div>
+                        <button class="more" type="button">Details <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <template class="detail">
+                        <div class="kind">Sundai × MIT Hack Day · Nov 2026</div>
+                        <h3>Bloodwork → Action</h3>
+                        <p>Two clinicians looking at the same lab results often write very different follow-up plans, and patients fall through the gaps. In NHANES (U.S. national health survey) data, 2,185 adults had prediabetes-range A1c without a diabetes diagnosis, and <strong>only 412 (19%) had ever been told</strong>.</p>
+                        <h4>What it does</h4>
+                        <ul class="bullets">
+                            <li><strong>Results to action:</strong> takes one glycemic and cardiometabolic panel and returns a ranked, dated list of follow-ups, such as an A1c retest in 3 months or a kidney function confirmation.</li>
+                            <li><strong>Evidence on every step:</strong> a deterministic engine of 30 guideline rules (ADA 2026, USPSTF, KDIGO, AHA/ACC) backed by verbatim quotes from 24 PubMed Central papers.</li>
+                            <li><strong>Plan grading:</strong> five LLM “doctor” styles, a blinded judge and a consensus step are scored against the rule plan. The grader catches errors like a skipped kidney check or a 12-month retest that should be 3 months.</li>
+                        </ul>
+                        <h4>Built and tested on real data</h4>
+                        <div class="metrics">
+                            <span class="metric"><b>8,880</b> real NHANES adults</span>
+                            <span class="metric"><b>384</b> synthetic visits across 12 scenarios</span>
+                            <span class="metric"><b>~100</b> regression tests</span>
+                        </div>
+                        <p style="margin-top:18px;font-size:.95rem">Decision support, not diagnosis.</p>
+                        <div class="modal-links">
+                            <a class="btn btn-sm" href="https://github.com/ayushvarma7/SundAI-Bloodwork-Evaluation" target="_blank" rel="noopener"><i class="fab fa-github"></i> Repository</a>
+                        </div>
+                    </template>
+                </article>
+
+                <!-- Polyglot -->
+                <article class="card p-card reveal" tabindex="0" data-tags="fullstack ai" data-tech="javascript, next.js, three.js, react, gcp">
+                    <div class="p-top">
+                        <div class="p-icon"><i class="fas fa-language"></i></div>
+                        <div class="p-links">
+                            <a href="https://github.com/vaishnavi2810-code/polyglot-mirror" target="_blank" rel="noopener" aria-label="Polyglot Mirror on GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="kind">Personal</div>
+                    <h3>Polyglot Mirror</h3>
+                    <p>Speak English and see yourself in 13 languages: live translations float as 3D speech bubbles that follow your face.</p>
+                    <div class="p-foot">
+                        <div class="chips"><span>Next.js</span><span>Three.js</span></div>
+                        <button class="more" type="button">Details <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <template class="detail">
+                        <div class="kind">Personal</div>
+                        <h3>Polyglot Mirror</h3>
+                        <p>A real-time translation mirror. It listens to live English speech, translates it into 13 languages, and renders the results as 3D speech bubbles anchored to your face.</p>
+                        <h4>How it works</h4>
+                        <ul class="bullets">
+                            <li>MediaPipe Vision tracks facial landmarks in the browser.</li>
+                            <li>The Web Speech API captures live audio, and Google Cloud handles translation.</li>
+                            <li>Three.js (React Three Fiber) renders the bubbles. Deployed on Vercel.</li>
+                        </ul>
+                        <div class="modal-links">
+                            <a class="btn btn-sm" href="https://github.com/vaishnavi2810-code/polyglot-mirror" target="_blank" rel="noopener"><i class="fab fa-github"></i> Repository</a>
+                        </div>
+                    </template>
+                </article>
+
+                <!-- Astron -->
+                <article class="card p-card reveal" tabindex="0" data-tags="backend fullstack" data-tech="java, mysql, aws, sql">
+                    <div class="p-top">
+                        <div class="p-icon"><i class="fas fa-industry"></i></div>
+                        <div class="p-links">
+                            <a href="https://github.com/vaishnavi2810-code/Astron_BusinessManagementSystem" target="_blank" rel="noopener" aria-label="Astron on GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="kind">In production 4+ years</div>
+                    <h3>Astron Business System</h3>
+                    <p>The software a real textile manufacturer has run its sales, inventory and dealers on for over four years, with 25,000+ records.</p>
+                    <div class="p-foot">
+                        <div class="chips"><span>Java</span><span>MySQL</span></div>
+                        <button class="more" type="button">Details <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <template class="detail">
+                        <div class="kind">In production 4+ years</div>
+                        <h3>Astron Business System</h3>
+                        <p>A desktop application that replaced manual bookkeeping for a textile manufacturing business. It manages sales, inventory and dealer operations, and it is still in daily use.</p>
+                        <div class="metrics">
+                            <span class="metric"><b>25,000+</b> records managed</span>
+                            <span class="metric"><b>4+ yrs</b> in production</span>
+                        </div>
+                        <ul class="bullets">
+                            <li>Automated PDF invoice generation.</li>
+                            <li>MySQL database hosted on AWS RDS.</li>
+                        </ul>
+                        <div class="modal-links">
+                            <a class="btn btn-sm" href="https://github.com/vaishnavi2810-code/Astron_BusinessManagementSystem" target="_blank" rel="noopener"><i class="fab fa-github"></i> Repository</a>
+                        </div>
+                    </template>
+                </article>
+
+                <!-- Meeting Analytics -->
+                <article class="card p-card reveal" tabindex="0" data-tags="ai" data-tech="python, pytorch, llm fine-tuning">
+                    <div class="p-top">
+                        <div class="p-icon"><i class="fas fa-microphone-lines"></i></div>
+                        <div class="p-links">
+                            <a href="https://github.com/vaishnavi2810-code/Workplace-Jarvis-Meeting-Task-Assistant" target="_blank" rel="noopener" aria-label="Meeting Analytics on GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="kind">NLP</div>
+                    <h3>Meeting Analytics</h3>
+                    <p>Turns meeting transcripts into summaries and action items, nearly doubling the baseline’s summary quality.</p>
+                    <div class="p-foot">
+                        <div class="chips"><span>PyTorch</span><span>BART</span></div>
+                        <button class="more" type="button">Details <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <template class="detail">
+                        <div class="kind">NLP</div>
+                        <h3>Meeting Analytics</h3>
+                        <p>Fine-tuned BART transformers on 247 meeting transcripts to generate summaries and pull out action items automatically.</p>
+                        <div class="metrics">
+                            <span class="metric"><b>0.41</b> ROUGE-1 vs 0.21 baseline</span>
+                            <span class="metric"><b>72%</b> classification accuracy</span>
+                        </div>
+                        <div class="modal-links">
+                            <a class="btn btn-sm" href="https://github.com/vaishnavi2810-code/Workplace-Jarvis-Meeting-Task-Assistant" target="_blank" rel="noopener"><i class="fab fa-github"></i> Repository</a>
+                        </div>
+                    </template>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Skills ============ -->
+    <section class="block" id="skills">
+        <div class="container">
+            <span class="eyebrow">Skills</span>
+            <h2>What I work with</h2>
+            <p class="intro">Strongest in Java and Python backends; comfortable across the stack.</p>
+
+            <div class="skills">
+                <div class="card skill reveal">
+                    <h3><i class="fas fa-code"></i>Languages</h3>
+                    <div class="chips"><span>Java</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>Go</span><span>Bash</span></div>
+                </div>
+                <div class="card skill reveal">
+                    <h3><i class="fas fa-server"></i>Backend &amp; Java</h3>
+                    <div class="chips"><span>Dropwizard</span><span>Jersey (JAX-RS)</span><span>JDBI</span><span>Guava</span><span>REST APIs</span><span>Microservices</span><span>Kafka</span><span>AWS SQS + DLQ</span><span>FastAPI</span><span>Node.js</span></div>
+                </div>
+                <div class="card skill reveal">
+                    <h3><i class="fas fa-database"></i>Data</h3>
+                    <div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>SQLite</span><span>Apache Airflow</span><span>Query tuning</span></div>
+                </div>
+                <div class="card skill reveal">
+                    <h3><i class="fas fa-cloud"></i>Cloud &amp; observability</h3>
+                    <div class="chips"><span>AWS</span><span>GCP</span><span>Docker</span><span>CircleCI</span><span>GitHub Actions</span><span>Datadog</span></div>
+                </div>
+                <div class="card skill reveal">
+                    <h3><i class="fas fa-brain"></i>AI &amp; ML</h3>
+                    <div class="chips"><span>AI agents</span><span>LangGraph</span><span>MCP</span><span>LLM fine-tuning</span><span>PyTorch</span><span>MLflow</span><span>ONNX</span></div>
+                </div>
+                <div class="card skill reveal">
+                    <h3><i class="fas fa-display"></i>Frontend</h3>
+                    <div class="chips"><span>React</span><span>Next.js</span><span>Three.js</span><span>HTML/CSS</span></div>
+                </div>
+            </div>
+            <p class="skills-hint"><i class="fas fa-hand-pointer"></i>Click a skill marked ↗ to see the projects that use it.</p>
+        </div>
+    </section>
+
+    <!-- ============ Background ============ -->
+    <section class="block" id="background">
+        <div class="container">
+            <span class="eyebrow">Background</span>
+            <h2>Education &amp; research</h2>
+            <p class="intro">Two degrees in computer science and two peer-reviewed deep learning papers.</p>
+
+            <div class="two-col">
+                <div>
+                    <div class="col-title"><i class="fas fa-graduation-cap"></i>Education</div>
+                    <div class="stack-list">
+                        <div class="card mini reveal">
+                            <h4>Northeastern University</h4>
+                            <div class="meta"><span>MS Computer Science</span><span>Aug 2025 – May 2027</span><span>Boston, MA</span></div>
+                            <span class="gpa">GPA 4.0</span>
+                        </div>
+                        <div class="card mini reveal">
+                            <h4>NMIMS University</h4>
+                            <div class="meta"><span>BTech Computer Engineering</span><span>Jul 2019 – Jul 2023</span><span>Mumbai, India</span></div>
+                            <span class="gpa">GPA 3.75</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="col-title"><i class="fas fa-book-open"></i>Publications</div>
+                    <div class="stack-list">
+                        <div class="card mini reveal">
+                            <h4>Potato Plant Leaf Disease Classification using Deep CNN</h4>
+                            <div class="meta"><span>Springer Conference Proceedings</span><span>2024</span></div>
+                            <p>A custom CNN that reached 94% accuracy on 2,152 images, beating VGG19, ResNet50 and DenseNet121.</p>
+                            <a class="text-link" href="https://link.springer.com/chapter/10.1007/978-981-97-0154-4_29" target="_blank" rel="noopener">Read paper <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="card mini reveal">
+                            <h4>Prediction of COVID-19 using Deep Learning: A Comparative Study</h4>
+                            <div class="meta"><span>SCRS Publications</span><span>2023</span></div>
+                            <p>A comparison of 60+ ML/DL techniques for detecting COVID-19 from medical imaging.</p>
+                            <a class="text-link" href="https://www.publications.scrs.in/chapter/978-81-955020-2-8/18" target="_blank" rel="noopener">Read paper <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- WhatsApp Intelligence Hub -->
-            <div class="project-card-container">
-                <div class="project-card">
-                    <div class="card-face card-front">
-                        <div class="project-image"><i class="fas fa-comments"></i></div>
-                        <div class="project-content">
-                            <h3>WhatsApp Intelligence Hub</h3>
-                            <p>Local-first AI chat summarization with MCP server</p>
-                            <div class="project-tags">
-                                <span class="tag">React</span>
-                                <span class="tag">MCP</span>
-                                <span class="tag">SQLite</span>
-                                <span class="tag">Docker</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/vaishnavi2810-code/whatsapp-dcd" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                                <a href="https://daily-digest-105.lovable.app/login" target="_blank"><i class="fas fa-rocket"></i> Prototype</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-face card-back">
-                        <h3>AI Chat Analysis</h3>
-                        <p>Engineered a local-first AI tool using MCP server and LLM APIs to summarize group chats from scanned user sessions.</p>
-                        <div class="metrics">
-                            <p><strong>SQLite3</strong> data persistence layer</p>
-                            <p><strong>Docker + Railway</strong> deployment</p>
-                            <p>React UI for summary visualization</p>
-                        </div>
-                        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                            <a href="https://github.com/vaishnavi2810-code/whatsapp-dcd" target="_blank"
-                               style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255,255,255,0.25);
-              color: white; padding: 0.6rem 1.2rem; border-radius: 25px; text-decoration: none;
-              font-size: 0.9rem; font-weight: 600; transition: all 0.3s;">
-                                <i class="fab fa-github"></i> GitHub
-                            </a>
-                            <a href="https://daily-digest-105.lovable.app/login" target="_blank"
-                               style="display: inline-flex; align-items: center; gap: 0.4rem; background: white;
-              color: var(--primary); padding: 0.6rem 1.2rem; border-radius: 25px; text-decoration: none;
-              font-size: 0.9rem; font-weight: 600; transition: all 0.3s;">
-                                <i class="fas fa-rocket"></i> Prototype
-                            </a>
-                        </div>
-                    </div>
+    <!-- ============ Contact ============ -->
+    <section id="contact">
+        <div class="container">
+            <div class="cta-panel reveal">
+                <h2>Let’s work together.</h2>
+                <p>I’m looking for full-time backend, platform or AI infrastructure roles starting May 2027. Email is the fastest way to reach me.</p>
+                <div class="btns">
+                    <a class="btn btn-primary" href="mailto:jariwala.vai@northeastern.edu"><i class="fas fa-envelope"></i> Email me</a>
+                    <button class="btn" type="button" id="copyEmail"><i class="far fa-copy"></i> Copy email</button>
+                    <a class="btn" href="https://www.linkedin.com/in/vaishnavijariwala/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                    <a class="btn" href="https://github.com/vaishnavi2810-code" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
                 </div>
             </div>
-
-            <div class="project-card-container">
-                <div class="project-card">
-                    <div class="card-face card-front">
-                        <div class="project-image"><i class="fas fa-desktop"></i></div>
-                        <div class="project-content">
-                            <h3>Astron: Business System</h3>
-                            <p>Production application for manufacturing operations</p>
-                            <div class="project-tags">
-                                <span class="tag">Java</span>
-                                <span class="tag">MySQL</span>
-                                <span class="tag">AWS</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/vaishnavi2810-code/Astron_BusinessManagementSystem" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-face card-back">
-                        <h3>Astron Details</h3>
-                        <p>Desktop application managing sales, inventory, and dealer operations for textile manufacturing business.</p>
-                        <div class="metrics">
-                            <p><strong>25,000+ records</strong> managed</p>
-                            <p><strong>4+ years</strong> in production</p>
-                            <p>Automated PDF invoice generation</p>
-                            <p>MySQL hosted on AWS RDS</p>
-                        </div>
-                        <a href="https://github.com/vaishnavi2810-code/Astron_BusinessManagementSystem" target="_blank"
-                           style="display: inline-flex; align-items: center; gap: 0.4rem; background: white;
-              color: var(--primary); padding: 0.6rem 1.2rem; border-radius: 25px; text-decoration: none;
-              font-size: 0.9rem; font-weight: 600; transition: all 0.3s;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <!--                        <a href="https://github.com/vaishnavi2810-code/Astron_BusinessManagementSystem" target="_blank" class="back-link">View on GitHub →</a>-->
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="project-card-container">
-                <div class="project-card">
-                    <div class="card-face card-front">
-                        <div class="project-image"><i class="fas fa-brain"></i></div>
-                        <div class="project-content">
-                            <h3>Meeting Analytics</h3>
-                            <p>NLP pipeline for meeting summarization</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">PyTorch</span>
-                                <span class="tag">BART</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/vaishnavi2810-code/Workplace-Jarvis-Meeting-Task-Assistant" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-face card-back">
-                        <h3>NLP Pipeline</h3>
-                        <p>Fine-tuned BART transformers for automated meeting analysis and action item extraction.</p>
-                        <div class="metrics">
-                            <p><strong>91% improvement</strong> over baseline</p>
-                            <p>ROUGE-1: <strong>0.41</strong> (vs 0.21 baseline)</p>
-                            <p><strong>72% accuracy</strong> in classification</p>
-                            <p>Processed 247 meeting transcripts</p>
-                        </div>
-                        <a href="https://github.com/vaishnavi2810-code/Workplace-Jarvis-Meeting-Task-Assistant" target="_blank"
-                           style="display: inline-flex; align-items: center; gap: 0.4rem; background: white;
-              color: var(--primary); padding: 0.6rem 1.2rem; border-radius: 25px; text-decoration: none;
-              font-size: 0.9rem; font-weight: 600; transition: all 0.3s;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <!--                        <a href="https://github.com/vaishnavi2810-code/Workplace-Jarvis-Meeting-Task-Assistant" target="_blank" class="back-link">View on GitHub →</a>-->
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card-container">
-                <div class="project-card">
-                    <div class="card-face card-front">
-                        <div class="project-image"><i class="fas fa-calendar-alt"></i></div>
-                        <div class="project-content">
-                            <h3>Calendar Application</h3>
-                            <p>MVC architecture with design patterns</p>
-                            <div class="project-tags">
-                                <span class="tag">Java</span>
-                                <span class="tag">Swing</span>
-                                <span class="tag">MVC</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/vaishnavi2810-code/calendar-application" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-face card-back">
-                        <h3>Architecture Showcase</h3>
-                        <p>Multi-calendar system with timezone support and recurring events, showcasing clean software design.</p>
-                        <div class="metrics">
-                            <p><strong>MVC Architecture</strong></p>
-                            <p><strong>SOLID principles</strong> and object-oriented design patterns</p>
-                            <p>Dual interfaces: Command line + GUI</p>
-                        </div>
-                        <a href="https://github.com/vaishnavi2810-code/calendar-application" target="_blank"
-                           style="display: inline-flex; align-items: center; gap: 0.4rem; background: white;
-              color: var(--primary); padding: 0.6rem 1.2rem; border-radius: 25px; text-decoration: none;
-              font-size: 0.9rem; font-weight: 600; transition: all 0.3s;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <!--                        <a href="https://github.com/vaishnavi2810-code/calendar-application" target="_blank" class="back-link">View on GitHub →</a>-->
-                    </div>
-                </div>
-            </div>
-            <!-- Keep your existing 3 projects: Astron, Meeting Analytics, Calendar -->
-            <!-- (Copy them from your current HTML) -->
-
         </div>
+    </section>
+</main>
 
-        <!-- Add carousel controls after the grid -->
-        <div class="carousel-controls">
-            <button class="carousel-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
-            <div class="carousel-indicators" id="indicators"></div>
-            <button class="carousel-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
-        </div>
+<footer>
+    <div class="container">
+        <span>© <span id="year">2026</span> Vaishnavi Jariwala</span>
+        <span>Boston, MA</span>
     </div>
-</section>
-
-<!-- Skills -->
-<section id="skills">
-    <h2>Technical Skills</h2>
-    <div class="skills-container">
-        <div class="skill-category">
-            <h3><i class="fas fa-code"></i> Languages</h3>
-            <div class="skill-list">
-                <span class="skill-badge">Python</span>
-                <span class="skill-badge">JavaScript</span>
-                <span class="skill-badge">Java</span>
-                <span class="skill-badge">SQL</span>
-                <span class="skill-badge">Bash</span>
-            </div>
-        </div>
-
-        <div class="skill-category">
-            <h3><i class="fas fa-laptop-code"></i> Frontend Frameworks</h3>
-            <div class="skill-list">
-                <span class="skill-badge">React</span>
-                <span class="skill-badge">Next.js</span>
-                <span class="skill-badge">Three.js (R3F)</span>
-            </div>
-        </div>
-
-        <div class="skill-category">
-            <h3><i class="fas fa-robot"></i> AI & ML</h3>
-            <div class="skill-list">
-                <span class="skill-badge">Model Context Protocol</span>
-                <span class="skill-badge">OpenAI/Anthropic APIs</span>
-                <span class="skill-badge">LLM Fine-tuning</span>
-                <span class="skill-badge">PyTorch</span>
-                <span class="skill-badge">spaCy</span>
-                <span class="skill-badge">MediaPipe Vision</span>
-            </div>
-        </div>
-
-        <div class="skill-category">
-            <h3><i class="fas fa-server"></i> Backend & APIs</h3>
-            <div class="skill-list">
-                <span class="skill-badge">Node.js</span>
-                <span class="skill-badge">REST APIs</span>
-                <span class="skill-badge">Web Speech API</span>
-            </div>
-        </div>
-
-        <div class="skill-category">
-            <h3><i class="fas fa-database"></i> Databases</h3>
-            <div class="skill-list">
-                <span class="skill-badge">MySQL</span>
-                <span class="skill-badge">PostgreSQL</span>
-                <span class="skill-badge">MongoDB</span>
-                <span class="skill-badge">SQLite3</span>
-            </div>
-        </div>
-
-        <div class="skill-category">
-            <h3><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
-            <div class="skill-list">
-                <span class="skill-badge">AWS (S3, EC2)</span>
-                <span class="skill-badge">Docker</span>
-                <span class="skill-badge">Apache Airflow</span>
-                <span class="skill-badge">Vercel</span>
-                <span class="skill-badge">Railway</span>
-                <span class="skill-badge">CI/CD</span>
-            </div>
-        </div>
-
-        <div class="skill-category">
-            <h3><i class="fas fa-tools"></i> Developer Tools</h3>
-            <div class="skill-list">
-                <span class="skill-badge">Git</span>
-                <span class="skill-badge">Linux/Unix</span>
-                <span class="skill-badge">Jupyter Notebooks</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Publications -->
-<section id="publications">
-    <h2>Publications</h2>
-    <div class="publications-list">
-        <div class="publication-card">
-            <h3>Potato Plant Leaf Disease Classification using Deep CNN</h3>
-            <div class="venue">Springer Conference Proceedings, 2024</div>
-            <p>Developed custom CNN achieving <strong>94% accuracy</strong>, outperforming VGG19, ResNet50, DenseNet121 on 2,152 images.</p>
-            <a href="https://link.springer.com/chapter/10.1007/978-981-97-0154-4_29" target="_blank">Read Publication <i class="fas fa-external-link-alt"></i></a>
-        </div>
-        <div class="publication-card">
-            <h3>Prediction of COVID-19 using Deep Learning: A Comparative Study</h3>
-            <div class="venue">SCRS Publications, 2023</div>
-            <p>Analyzed 60+ ML/DL techniques for COVID-19 detection from medical imaging.</p>
-            <a href="https://www.publications.scrs.in/chapter/978-81-955020-2-8/18" target="_blank">Read Publication <i class="fas fa-external-link-alt"></i></a>
-        </div>
-    </div>
-</section>
-
-<!-- Education -->
-<section id="education">
-    <h2>Education</h2>
-    <div class="education-grid">
-        <div class="education-card">
-            <h3>Northeastern University</h3>
-            <div class="degree">MS Computer Science</div>
-            <p>Aug 2025 - Jun 2027 | Boston, MA</p>
-            <p class="gpa">GPA: 4.0/4.0</p>
-        </div>
-        <div class="education-card">
-            <h3>NMIMS University</h3>
-            <div class="degree">BTech Computer Engineering</div>
-            <p>Jul 2019 - Jul 2023 | Mumbai, India</p>
-            <p class="gpa">GPA: 3.75/4.0</p>
-        </div>
-    </div>
-</section>
-
-<!-- Contact -->
-<section id="contact">
-    <h2>Let's Connect!</h2>
-    <p style="font-size: 1.2rem; margin-bottom: 2rem;">Have a project idea? Let's build something together.</p>
-    <div class="contact-links">
-        <a href="mailto:jariwala.vai@northeastern.edu" class="contact-btn">
-            <i class="fas fa-envelope"></i> Email Me
-        </a>
-        <a href="https://www.linkedin.com/in/vaishnavijariwala/" target="_blank" class="contact-btn">
-            <i class="fab fa-linkedin"></i> LinkedIn
-        </a>
-    </div>
-</section>
-
-<footer style="background: #1a1a2e !important; color: white !important; text-align: center; padding: 2rem;">
-    <p>&copy; 2026 Vaishnavi Jariwala • Crafted with curiosity and code</p>
 </footer>
 
+<!-- Project detail modal -->
+<dialog class="modal" id="modal" aria-label="Project details">
+    <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
+    <div class="modal-body" id="modalBody"></div>
+</dialog>
+
+<button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-    // Determine which background animation to run
-    // const matrixCanvas = document.getElementById('matrixCanvas');
-    const networkCanvas = document.getElementById('networkCanvas');
+    var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // const matrixStyle = window.getComputedStyle(matrixCanvas);
-    const networkStyle = window.getComputedStyle(networkCanvas);
-
-    // Matrix Rain Animation
-    // if (matrixStyle.display !== 'none') {
-    //     const ctx = matrixCanvas.getContext('2d');
-    //     matrixCanvas.width = window.innerWidth;
-    //     matrixCanvas.height = window.innerHeight;
-    //
-    //     const matrix = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    //     const fontSize = 14;
-    //     const columns = Math.floor(matrixCanvas.width / fontSize);
-    //     const drops = Array(columns).fill(1);
-    //
-    //     function drawMatrix() {
-    //         ctx.fillStyle = 'rgba(10, 10, 10, 0.05)';
-    //         ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-    //
-    //         ctx.fillStyle = '#00ff88';
-    //         ctx.font = fontSize + 'px monospace';
-    //
-    //         for (let i = 0; i < drops.length; i++) {
-    //             const text = matrix[Math.floor(Math.random() * matrix.length)];
-    //             ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-    //
-    //             if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
-    //                 drops[i] = 0;
-    //             }
-    //             drops[i]++;
-    //         }
-    //     }
-    //
-    //     setInterval(drawMatrix, 50);
-    // }
-
-    // Network Connections Animation
-    if (networkStyle.display !== 'none') {
-        const netCtx = networkCanvas.getContext('2d');
-        networkCanvas.width = window.innerWidth;
-        networkCanvas.height = window.innerHeight;
-
-        const particles = [];
-        const particleCount = 80;
-        const connectionDistance = 150;
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * networkCanvas.width;
-                this.y = Math.random() * networkCanvas.height;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.radius = Math.random() * 2 + 1;
-            }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                if (this.x < 0 || this.x > networkCanvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > networkCanvas.height) this.vy *= -1;
-            }
-
-            draw() {
-                netCtx.beginPath();
-                netCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                netCtx.fillStyle = '#2E9EF7';
-                netCtx.fill();
-            }
-        }
-
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new Particle());
-        }
-
-        function drawNetwork() {
-            netCtx.fillStyle = 'rgba(10, 10, 10, 0.1)';
-            netCtx.fillRect(0, 0, networkCanvas.width, networkCanvas.height);
-
-            particles.forEach(particle => {
-                particle.update();
-                particle.draw();
-            });
-
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < connectionDistance) {
-                        netCtx.beginPath();
-                        netCtx.strokeStyle = `rgba(46, 158, 247, ${0.4 * (1 - distance / connectionDistance)})`;
-                        netCtx.lineWidth = 1;
-                        netCtx.moveTo(particles[i].x, particles[i].y);
-                        netCtx.lineTo(particles[j].x, particles[j].y);
-                        netCtx.stroke();
-                    }
-                }
-            }
-        }
-
-        function animateNetwork() {
-            drawNetwork();
-            requestAnimationFrame(animateNetwork);
-        }
-
-        animateNetwork();
-    }
-
-    // Theme Toggle
-    // Theme Toggle
-    const themeToggle = document.getElementById('themeToggle');
-    const body = document.body;
-
-    // Default to dark theme
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    if (savedTheme === 'dark') {
-        body.classList.add('dark-theme');
-    }
-    updateThemeIcon(savedTheme);
-
-    themeToggle.addEventListener('click', function() {
-        body.classList.toggle('dark-theme');
-        const newTheme = body.classList.contains('dark-theme') ? 'dark' : 'light';
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
+    // ---- Theme toggle ----
+    document.getElementById("themeBtn").addEventListener("click", function () {
+        var root = document.documentElement;
+        var isDark = root.dataset.theme
+            ? root.dataset.theme === "dark"
+            : matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = isDark ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
     });
 
-    function updateThemeIcon(theme) {
-        const icon = themeToggle.querySelector('i');
-        icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+    // ---- Scroll-driven bits: header, progress bar, back-to-top, timeline ----
+    var header = document.getElementById("header");
+    var progress = document.getElementById("progress");
+    var toTop = document.getElementById("toTop");
+    var timeline = document.getElementById("timeline");
+    var timelineFill = document.getElementById("timelineFill");
+    var tItems = timeline.querySelectorAll(".t-item");
+
+    function onScroll() {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+        header.classList.toggle("scrolled", scrollY > 8);
+        toTop.classList.toggle("show", scrollY > 900);
+
+        var r = timeline.getBoundingClientRect();
+        var mark = innerHeight * 0.6;
+        var p = Math.min(1, Math.max(0, (mark - r.top) / r.height));
+        timelineFill.style.transform = "scaleY(" + p + ")";
+        tItems.forEach(function (it) { it.classList.toggle("lit", it.getBoundingClientRect().top + 34 < mark); });
+    }
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener("click", function () { scrollTo({ top: 0, behavior: "smooth" }); });
+
+    // ---- Mobile menu ----
+    var menuBtn = document.getElementById("menuBtn");
+    var menu = document.getElementById("mobileMenu");
+    function setMenu(open) {
+        menu.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", open);
+        menuBtn.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+    }
+    menuBtn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+    menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+
+    // ---- Rotating headline ----
+    var phrases = ["cheaper to run.", "faster under load.", "harder to break.", "easier to own."];
+    var rot = document.getElementById("rotator");
+    var ri = 0;
+    if (!reduceMotion) {
+        setInterval(function () {
+            ri = (ri + 1) % phrases.length;
+            rot.innerHTML = '<span class="grad">' + phrases[ri] + "</span>";
+        }, 2600);
     }
 
-    // Hamburger Menu
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('navMenu');
-
-    if (hamburger) {
-        hamburger.addEventListener('click', function() {
-            navMenu.classList.toggle('open');
-            const icon = this.querySelector('i');
-            icon.className = navMenu.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+    // ---- Portrait tilt ----
+    var portrait = document.getElementById("portrait");
+    var pInner = portrait.querySelector(".portrait-inner");
+    if (!reduceMotion && matchMedia("(hover: hover)").matches) {
+        portrait.addEventListener("mousemove", function (e) {
+            var b = portrait.getBoundingClientRect();
+            var x = (e.clientX - b.left) / b.width - 0.5;
+            var y = (e.clientY - b.top) / b.height - 0.5;
+            pInner.style.transform = "rotateY(" + x * 14 + "deg) rotateX(" + -y * 14 + "deg)";
         });
+        portrait.addEventListener("mouseleave", function () { pInner.style.transform = ""; });
+    }
 
-        // Close menu when clicking a link
-        document.querySelectorAll('nav ul li a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('open');
-                hamburger.querySelector('i').className = 'fas fa-bars';
-            });
+    // ---- Card spotlight ----
+    document.querySelectorAll(".card").forEach(function (c) {
+        c.addEventListener("mousemove", function (e) {
+            var b = c.getBoundingClientRect();
+            c.style.setProperty("--mx", e.clientX - b.left + "px");
+            c.style.setProperty("--my", e.clientY - b.top + "px");
+        });
+    });
+
+    // ---- Count-up stats ----
+    function countUp(el) {
+        var target = parseFloat(el.dataset.count);
+        var dec = parseInt(el.dataset.decimals || "0", 10);
+        var suffix = el.dataset.suffix || "";
+        if (reduceMotion) return;
+        var start = performance.now(), dur = 1400;
+        (function tick(now) {
+            var t = Math.min(1, (now - start) / dur);
+            var eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = (target * eased).toFixed(dec) + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+        })(start);
+    }
+
+    // ---- Reveal on scroll (+ trigger counters) ----
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("in");
+            e.target.querySelectorAll("[data-count]").forEach(countUp);
+            io.unobserve(e.target);
+        });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+    // ---- Project filters (category + skill) ----
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".p-card"));
+    var filterBtns = document.querySelectorAll(".filter");
+    var techFilter = document.getElementById("techFilter");
+    var techLabel = document.getElementById("techLabel");
+
+    function techOf(card) {
+        var list = (card.dataset.tech || "").split(",").map(function (s) { return s.trim().toLowerCase(); });
+        card.querySelectorAll(".chips span").forEach(function (s) { list.push(s.textContent.trim().toLowerCase()); });
+        return list;
+    }
+
+    function applyFilter(test) {
+        var isAll = !test;
+        cards.forEach(function (c) {
+            var show = isAll || test(c);
+            var wasHidden = c.classList.contains("hidden");
+            c.classList.toggle("hidden", !show);
+            c.style.gridColumn = isAll ? "" : "auto";
+            if (show && wasHidden) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
         });
     }
 
-    // Typing Animation
-    const phrases = [
-        "Ex-Software Engineer @ ZS Associates",
-        "Building Scalable Systems + ML Models",
-        "Published Researcher in Deep Learning",
-        "Full-Stack Developer | Data Engineer"
-    ];
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+    filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            filterBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+            techFilter.classList.remove("show");
+            var f = btn.dataset.filter;
+            applyFilter(f === "all" ? null : function (c) { return c.dataset.tags.split(" ").indexOf(f) !== -1; });
+        });
+    });
 
-    function type() {
-        const currentPhrase = phrases[phraseIndex];
-        const typingElement = document.getElementById('typing');
+    function filterByTech(name) {
+        var key = name.toLowerCase();
+        filterBtns.forEach(function (b) { b.classList.remove("active"); });
+        techLabel.textContent = "Using " + name;
+        techFilter.classList.add("show");
+        applyFilter(function (c) { return techOf(c).indexOf(key) !== -1; });
+        document.getElementById("projects").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    }
 
-        if (isDeleting) {
-            typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-            charIndex--;
+    document.getElementById("techClear").addEventListener("click", function () { filterBtns[0].click(); });
+
+    // Turn skill chips that match at least one project into filter buttons
+    document.querySelectorAll(".skill .chips span").forEach(function (span) {
+        var name = span.textContent.trim();
+        var key = name.toLowerCase();
+        if (!cards.some(function (c) { return techOf(c).indexOf(key) !== -1; })) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = name;
+        b.title = "Show projects using " + name;
+        b.addEventListener("click", function () { filterByTech(name); });
+        span.replaceWith(b);
+    });
+
+    // ---- Project modal ----
+    var modal = document.getElementById("modal");
+    var modalBody = document.getElementById("modalBody");
+    function openCard(card) {
+        modalBody.innerHTML = "";
+        modalBody.appendChild(card.querySelector("template.detail").content.cloneNode(true));
+        modal.showModal();
+        modal.scrollTop = 0;
+    }
+    cards.forEach(function (card) {
+        card.addEventListener("click", function (e) {
+            if (e.target.closest("a")) return;
+            openCard(card);
+        });
+        card.addEventListener("keydown", function (e) {
+            if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); openCard(card); }
+        });
+    });
+    document.getElementById("modalClose").addEventListener("click", function () { modal.close(); });
+    modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+
+    // ---- Copy email ----
+    var toast = document.getElementById("toast");
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast.t);
+        showToast.t = setTimeout(function () { toast.classList.remove("show"); }, 2000);
+    }
+    document.getElementById("copyEmail").addEventListener("click", function () {
+        var email = "jariwala.vai@northeastern.edu";
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(email).then(function () { showToast("Email copied: " + email); }, function () { showToast(email); });
         } else {
-            typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-            charIndex++;
+            showToast(email);
         }
+    });
 
-        if (!isDeleting && charIndex === currentPhrase.length) {
-            setTimeout(() => isDeleting = true, 2000);
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            phraseIndex = (phraseIndex + 1) % phrases.length;
-        }
-
-        setTimeout(type, isDeleting ? 50 : 100);
-    }
-
-    setTimeout(type, 1000);
-
-    // Project Carousel
-    const projectsGrid = document.getElementById('projectsGrid');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const indicatorsContainer = document.getElementById('indicators');
-    const projectCards = document.querySelectorAll('.project-card-container');
-
-    let currentIndex = 0;
-    const totalProjects = projectCards.length;
-    let cardsPerView = window.innerWidth > 1000 ? 3 : 1;
-    const getMaxIndex = () => Math.max(0, totalProjects - cardsPerView);
-
-    // Auto-rotate variables
-    let autoRotateInterval;
-    const AUTO_ROTATE_DELAY = 4000; // 4 seconds between slides
-
-    function startAutoRotate() {
-        autoRotateInterval = setInterval(() => {
-            if (currentIndex >= getMaxIndex()) {
-                currentIndex = 0;
-            } else {
-                currentIndex++;
-            }
-            updateCarousel();
-        }, AUTO_ROTATE_DELAY);
-    }
-
-    function stopAutoRotate() {
-        clearInterval(autoRotateInterval);
-    }
-
-    // Create indicators
-    function createIndicators() {
-        indicatorsContainer.innerHTML = '';
-        const numIndicators = Math.ceil(totalProjects / cardsPerView);
-        for (let i = 0; i < numIndicators; i++) {
-            const indicator = document.createElement('div');
-            indicator.classList.add('indicator');
-            if (i === 0) indicator.classList.add('active');
-            indicator.addEventListener('click', () => {
-                goToSlide(i * cardsPerView);
-                stopAutoRotate();
-                startAutoRotate();
-            });
-            indicatorsContainer.appendChild(indicator);
-        }
-    }
-
-    function updateCarousel() {
-        const cardWidth = projectCards[0].offsetWidth;
-        const gap = 32;
-        const offset = -(currentIndex * (cardWidth + gap));
-        projectsGrid.style.transform = `translateX(${offset}px)`;
-
-        const indicators = document.querySelectorAll('.indicator');
-        indicators.forEach((indicator, index) => {
-            indicator.classList.toggle('active', Math.floor(currentIndex / cardsPerView) === index);
+    // ---- Active nav link ----
+    var links = document.querySelectorAll(".nav a");
+    var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (l) { l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id); });
         });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("section[id]").forEach(function (s) { spy.observe(s); });
 
-        prevBtn.disabled = currentIndex === 0;
-        nextBtn.disabled = currentIndex >= getMaxIndex();
-    }
-
-    function goToSlide(index) {
-        currentIndex = Math.max(0, Math.min(index, getMaxIndex()));
-        updateCarousel();
-    }
-
-    prevBtn.addEventListener('click', () => {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateCarousel();
-            stopAutoRotate();
-            startAutoRotate();
-        }
-    });
-
-    nextBtn.addEventListener('click', () => {
-        if (currentIndex < getMaxIndex()) {
-            currentIndex++;
-            updateCarousel();
-            stopAutoRotate();
-            startAutoRotate();
-        }
-    });
-
-    // Pause on hover
-    const projectsContainer = document.querySelector('.projects-container');
-    projectsContainer.addEventListener('mouseenter', stopAutoRotate);
-    projectsContainer.addEventListener('mouseleave', startAutoRotate);
-
-    window.addEventListener('resize', () => {
-        const newCardsPerView = window.innerWidth > 1000 ? 3 : 1;
-        if (newCardsPerView !== cardsPerView) {
-            cardsPerView = newCardsPerView;
-            currentIndex = 0;
-            createIndicators();
-            updateCarousel();
-        }
-    });
-
-    createIndicators();
-    updateCarousel();
-    startAutoRotate();
-
-    // Project card flip on HOVER (not click)
-    document.querySelectorAll('.project-card-container').forEach(container => {
-        const card = container.querySelector('.project-card');
-
-        container.addEventListener('mouseenter', function() {
-            card.classList.add('flipped');
-        });
-
-        container.addEventListener('mouseleave', function() {
-            card.classList.remove('flipped');
-        });
-    });
-
-    // Scroll animations
-    // Scroll animations
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    document.querySelectorAll('.timeline-item, .project-card-container, .skill-category, .publication-card, .education-card').forEach(el => {
-        observer.observe(el);
-    });
+    document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
